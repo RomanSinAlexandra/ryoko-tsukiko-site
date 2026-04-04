@@ -1,47 +1,30 @@
-import Post from "./components/molecules/Post/Post";
-import { postsData } from "./data";
-import SearchBar from "./components/molecules/SearchBar/SearchBar";
-import styles from "./App.module.css";
-import { useState } from "react";
+import { Routes, Route } from 'react-router-dom';
+import MainLayout from './components/templates/MainLayout/MainLayout.jsx';
+import Home from './pages/Home/Home';
+import Feed from './pages/Feed/Feed.jsx';
+import PostPage from './pages/PostPage/PostPage.jsx';
+import Profile from './pages/Profile/Profile.jsx';
+import ProfileOverview from './pages/Profile/ProfileOverview.jsx';
+import ProfileSettings from './pages/Profile/ProfileSettings.jsx';
+import NotFound from './pages/NotFound/NotFound.jsx';
 
 function App() {
-  const [searchTerm, setSearchTerm] = useState('');
-  const [activeCategory, setActiveCategory] = useState('All');
-  const filteredPosts = postsData.filter(post => {
-    const matchesSearch = post.content.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      post.author.toLowerCase().includes(searchTerm.toLowerCase());
-      const matchesCategory = activeCategory === 'All' || post.category
-      === activeCategory;
-      return matchesSearch && matchesCategory;
-    });
-
-  
   return (
-    <div className={styles.appContainer}>
-      <h1>Стрічка новин</h1>
-      <SearchBar searchTerm={searchTerm} onSearchChange={searchTerm}/>
-      <div className={styles.filters}>
+    <Routes>
+      <Route path="/" element={<MainLayout />}>
+        <Route index element={<Home />} />
+        <Route path="feed" element={<Feed />} />
+        <Route path="feed/:postId" element={<PostPage />} />
 
-      {['All', 'News', 'Updates'].map(cat => (
-      <button
-        key={cat}
-        onClick={() => setActiveCategory(cat)}
-        className={activeCategory === cat ? styles.active : ''}
-        >
-        {cat}
-      </button>
-      ))}
-      </div>
-        <div className={styles.feed}>
-          {filteredPosts.length > 0 ? (
-          filteredPosts.map(post => <Post key={post.id} {...post} />)
-          ) : (
-          <p className={styles.empty}>Нічого не знайдено за вашим
-          запитом.</p>
-          )}
-        </div>
-    </div>
-    );
-  }
+        <Route path="profile" element={<Profile />}>
+          <Route index element={<ProfileOverview />} />
+          <Route path="settings" element={<ProfileSettings />} />
+        </Route>
+
+        <Route path="*" element={<NotFound />} />
+      </Route>
+    </Routes>
+  );
+}
 
 export default App;
