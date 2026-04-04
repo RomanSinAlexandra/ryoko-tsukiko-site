@@ -1,0 +1,34 @@
+.container {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.title {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #b1b1b1;
+  margin-bottom: 30px;
+}
+
+.links {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.card {
+  text-decoration: none;
+  padding: 20px 30px;
+  background: #1e1e2f;
+  color: white;
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  background: #4f8cff;
+  transform: translateY(-3px);
+}
