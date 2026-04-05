@@ -1,7 +1,7 @@
 import { Routes, Route } from 'react-router-dom';
 import MainLayout from './components/templates/MainLayout/MainLayout.jsx';
 import Home from './pages/Home/Home';
-import Feed from './pages/Feed/Feed.jsx';
+import Feed from './pages/Feed/NewsFeed.jsx';
 import Login from "./pages/Login/Login";
 import Profile from "./pages/Profile/Profile";
 import PostPage from './pages/PostPage/PostPage.jsx';
