@@ -7,7 +7,7 @@ const Home = () => {
       <h1 className={styles.title}>Ласкаво просимо!</h1>
 
       <p className={styles.subtitle}>
-        Це головна сторінка твого застосунку
+        Це головна сторінка месенджеру Мася
       </p>
 
       <div className={styles.links}>
