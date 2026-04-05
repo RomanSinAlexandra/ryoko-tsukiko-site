@@ -10,6 +10,10 @@ return (
 end>Головна</NavLink>
 <NavLink to="/feed"
 className={getActiveClass}>Стрічка</NavLink>
+<NavLink to="/profilePage"
+className={getActiveClass}>Активність</NavLink>
+<NavLink to="/productPage"
+className={getActiveClass}>Продукти</NavLink>
 <NavLink to="/profile"
 className={getActiveClass}>Профіль</NavLink>
 </nav>
