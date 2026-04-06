@@ -1,29 +1,39 @@
-import { useFetch } from "../../components/hooks/useFetch";
-import PostCard from "../PostCard/PostCard";
-import { Drink, DrinksResponse } from "../../types";
+import React from "react";
+import useWindowSize from "../../components/hooks/useWindowSize";
 
 const NewsFeed = () => {
-  const { data, isLoading, error } = useFetch<DrinksResponse>(
-    "https://www.thecocktaildb.com/api/json/v1/1/search.php?f=a"
-  );
+  // Викликаємо наш кастомний хук. Він поверне об'єкт із width та height
+  const { width } = useWindowSize();
 
-  if (isLoading) return <div className="spinner">Завантаження коктейлів...</div>;
-  if (error) return <div className="error-message">Сталася помилка: {error}</div>;
-
-  const drinks: Drink[] = data?.drinks || [];
+  // Визначаємо, чи екран мобільний
+  const isMobile = width < 768;
 
   return (
-    <div className="news-feed">
-      <h2>🍹 Коктейлі</h2>
-      <div className="posts-grid">
-        {drinks.slice(0, 10).map((drink) => (
-          <PostCard
-            key={drink.idDrink}
-            title={drink.strDrink}
-            body={drink.strInstructions}
-            image={drink.strDrinkThumb}
-          />
-        ))}
+    <div style={{ padding: "20px" }}>
+      <h2>Стрічка Новин</h2>
+
+      {/* Умовний рендеринг: показуємо банер тільки на мобільних пристроях */}
+      {isMobile && (
+        <div
+          style={{
+            background: "#ffe4e1",
+            padding: "10px",
+            marginBottom: "15px",
+          }}
+        >
+          📱 Ви переглядаєте мобільну версію
+        </div>
+      )}
+
+      {/* Адаптивна сітка CSS (inline для прикладу) */}
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)",
+          gap: "20px",
+        }}
+      >
+        {/* ...тут рендер карток постів... */}
       </div>
     </div>
   );
