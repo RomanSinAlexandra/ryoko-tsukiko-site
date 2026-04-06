@@ -9,6 +9,8 @@ return (
 <NavLink to="/" className={getActiveClass}
 end>Головна</NavLink>
 <NavLink to="/feed"
+className={getActiveClass}>Новини</NavLink>
+<NavLink to="/newfeed"
 className={getActiveClass}>Стрічка</NavLink>
 <NavLink to="/profile"
 className={getActiveClass}>Профіль</NavLink>

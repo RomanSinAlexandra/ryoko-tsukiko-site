@@ -10,8 +10,10 @@ const Profile = () => {
         <Link to="">Інформація</Link>
         <Link to="settings">Налаштування</Link>
       </aside>
+      
 
       <div className={styles.content}>
+        
         <Outlet />
       </div>
     </div>

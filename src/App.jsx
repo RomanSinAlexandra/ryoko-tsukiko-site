@@ -1,7 +1,8 @@
 import { Routes, Route } from 'react-router-dom';
 import MainLayout from './components/templates/MainLayout/MainLayout.jsx';
 import Home from './pages/Home/Home';
-import Feed from './pages/Feed/NewsFeed.jsx';
+import NewFeed from './pages/Feed/NewsFeed.jsx';
+import Feed from './components/Feed.jsx';
 import Login from "./pages/Login/Login";
 import Profile from "./pages/Profile/Profile";
 import PostPage from './pages/PostPage/PostPage.jsx';
@@ -16,6 +17,7 @@ function App() {
       <Route path="/" element={<MainLayout />}>
         <Route index element={<Home />} />
         <Route path="login" element={<Login />} />
+        <Route path="newfeed" element={<NewFeed />} />
         <Route path="feed" element={<Feed />} />
         <Route path="feed/:postId" element={<PostPage />} />
 
