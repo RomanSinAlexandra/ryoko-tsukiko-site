@@ -1,6 +1,6 @@
-import { useState, useContext } from "react";
+import { useState, useContext, FormEvent, ChangeEvent } from "react";
 import { useNavigate } from "react-router-dom";
-import { AuthContext } from "../../context/AuthContext";
+import { AuthContext, AuthContextType } from "../../context/AuthContext";
 import Button from "../../components/atoms/Button/Button";
 import Input from "../../components/atoms/Input/Input";
 
@@ -8,19 +8,25 @@ const Login = () => {
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
 
-  const { login } = useContext(AuthContext);
+  // Контекст строго типизирован
+  const authContext = useContext<AuthContextType | null>(AuthContext);
   const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
+  if (!authContext) {
+    throw new Error("AuthContext не знайдено");
+  }
+
+  const { login } = authContext;
+
+  // Тип для e: FormEvent<HTMLFormElement>
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    // Простая валидация
     if (!email.trim()) {
       setError("Email є обов'язковим");
       return;
     }
 
-    // Простая проверка email
     if (!/\S+@\S+\.\S+/.test(email)) {
       setError("Некоректний email");
       return;
@@ -28,8 +34,14 @@ const Login = () => {
 
     setError("");
 
-    login({ email });
+    login(email); // Передаём строку email
     navigate("/profile", { replace: true });
+  };
+
+  // Тип для e: ChangeEvent<HTMLInputElement>
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
+    setEmail(e.target.value);
+    if (error) setError("");
   };
 
   return (
@@ -40,10 +52,7 @@ const Login = () => {
         type="email"
         name="email"
         value={email}
-        onChange={(e) => {
-          setEmail(e.target.value);
-          if (error) setError("");
-        }}
+        onChange={handleChange}
         placeholder="Email"
         label="Email:"
       />

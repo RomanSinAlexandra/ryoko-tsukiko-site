@@ -1,20 +1,25 @@
-import { useState, useContext } from "react";
+import { useState, useContext, FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../../context/AuthContext";
-// Імпортуйте ваші Input та Button з попередніх лаб
 
 const Login = () => {
-  const [email, setEmail] = useState("");
-  const { login } = useContext(AuthContext);
+  const [email, setEmail] = useState<string>("");
+
+  const authContext = useContext(AuthContext);
   const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
+  if (!authContext) {
+    throw new Error("AuthContext не найден. Оберните компонент в AuthProvider");
+  }
+
+  const { login } = authContext;
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // Імітація перевірки даних (у Лаб №6 тут буде запит до API)
-    if (email) {
-      login({ email });
-      navigate("/profile", { replace: true });
-    }
+    if (!email) return;
+
+    await login(email);
+    navigate("/profile", { replace: true });
   };
 
   return (
@@ -25,6 +30,7 @@ const Login = () => {
         value={email}
         onChange={(e) => setEmail(e.target.value)}
         placeholder="Email"
+        required
       />
       <button type="submit">Увійти</button>
     </form>

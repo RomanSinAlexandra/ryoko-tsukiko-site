@@ -16,7 +16,6 @@ className={styles.backButton}>
 ← Повернутися
 </button>
 <header>
-<h1>{post.title}</h1>
 <p>Автор: <strong>{post.author}</strong></p>
 </header>
 <div className={styles.body}>{post.content}</div>

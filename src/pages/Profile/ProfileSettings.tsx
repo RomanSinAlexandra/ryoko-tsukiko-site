@@ -2,10 +2,11 @@ import { useState } from 'react';
 import styles from './Profile.module.css';
 
 const ProfileSettings = () => {
-  const [name, setName] = useState('Ryoko Tsukiko');
-  const [email, setEmail] = useState('ryoko@example.com');
+  const [name, setName] = useState<string>('Ryoko Tsukiko');
+  const [email, setEmail] = useState<string>('ryoko@example.com');
 
-  const handleSubmit = (e) => {
+  // Типизируем e
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     alert('Зміни збережено!');
   };
@@ -20,7 +21,9 @@ const ProfileSettings = () => {
           <input
             type="text"
             value={name}
-            onChange={(e) => setName(e.target.value)}
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+              setName(e.target.value)
+            }
           />
         </label>
 
@@ -29,7 +32,9 @@ const ProfileSettings = () => {
           <input
             type="email"
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+              setEmail(e.target.value)
+            }
           />
         </label>
 

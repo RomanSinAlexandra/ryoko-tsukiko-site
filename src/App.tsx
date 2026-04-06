@@ -1,14 +1,14 @@
 import { Routes, Route } from 'react-router-dom';
-import MainLayout from './components/templates/MainLayout/MainLayout.jsx';
-import Home from './pages/Home/Home';
-import Feed from './pages/Feed/NewsFeed.jsx';
-import Login from "./pages/Login/Login";
+import MainLayout from './components/templates/MainLayout/MainLayout.tsx';
+import Home from './pages/Home/Home.tsx';
+import Feed from './pages/Feed/NewsFeed.tsx';
+import Login from "./pages/Login/Login.tsx";
 import Profile from "./pages/Profile/Profile";
-import PostPage from './pages/PostPage/PostPage.jsx';
-import ProfileOverview from './pages/Profile/ProfileOverview.jsx';
-import ProfileSettings from './pages/Profile/ProfileSettings.jsx';
-import NotFound from './pages/NotFound/NotFound.jsx';
-import ProtectedRoute from './components/hoc/ProtectedRoute';
+import PostPage from './pages/PostPage/PostPage';
+import ProfileOverview from './pages/Profile/ProfileOverview';
+import ProfileSettings from './pages/Profile/ProfileSettings';
+import NotFound from './pages/NotFound/NotFound.tsx';
+import ProtectedRoute from './components/hoc/ProtectedRoute.tsx';
 
 function App() {
   return (
